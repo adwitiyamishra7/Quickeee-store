@@ -588,6 +588,7 @@
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
   padding: 1.35rem;
+  min-width: 0;
 }
 
 .panel__header {
@@ -981,6 +982,7 @@
   flex-direction: column;
   gap: 0.75rem;
   padding: 1.25rem;
+  min-width: 0;
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
@@ -1062,8 +1064,9 @@
   font-weight: 600;
   color: var(--error);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.4rem;
+  overflow-wrap: anywhere;
 }
 
 .coupon-card__saving {
@@ -1182,8 +1185,10 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
   padding: 1rem;
+  min-width: 0;
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-sm);
   background: var(--bg-elevated);
@@ -1205,6 +1210,15 @@
   display: flex;
   gap: 0.75rem;
   align-items: flex-start;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.address-card__line {
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  margin-top: 0.2rem;
+  overflow-wrap: anywhere;
 }
 
 .address-card__radio {
@@ -1222,12 +1236,6 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 0.45rem;
-}
-
-.address-card__line {
-  font-size: 0.84rem;
-  color: var(--ink-secondary);
-  margin-top: 0.2rem;
 }
 
 .address-form-wrap {
@@ -1248,6 +1256,7 @@
   border-radius: var(--radius-md);
   background: var(--bg-surface);
   overflow: hidden;
+  min-width: 0;
   transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
 
@@ -1261,27 +1270,25 @@
   opacity: 0.72;
 }
 
+.payment-option__lead {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
 .payment-option__head {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
   padding: 1rem 1.15rem;
   border: none;
   background: transparent;
   text-align: left;
   cursor: pointer;
-}
-
-.payment-option__head:disabled {
-  cursor: not-allowed;
-}
-
-.payment-option__lead {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
 }
 
 .radio-dot {
@@ -1433,6 +1440,11 @@
   font-size: 0.78rem;
   margin-top: 0.75rem;
   line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.payment-option__head:disabled {
+  cursor: not-allowed;
 }
 
 .error-banner {
@@ -1549,7 +1561,10 @@
 .order-id-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: 0.4rem 0.55rem;
   padding: 0.5rem 0.95rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-hairline);
@@ -1557,6 +1572,18 @@
   font-family: var(--font-mono);
   font-size: 0.85rem;
   font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.receipt-meta-grid > * {
+  min-width: 0;
+}
+
+.receipt-meta__val {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .receipt-meta-grid {
@@ -1577,12 +1604,6 @@
   text-transform: uppercase;
   color: var(--ink-muted);
   margin-bottom: 0.25rem;
-}
-
-.receipt-meta__val {
-  font-size: 0.9rem;
-  font-weight: 600;
-  line-height: 1.35;
 }
 
 /* Modal (Quick View) */

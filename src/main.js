@@ -69,17 +69,26 @@ function renderApp(routeName) {
 
   appEl.innerHTML = `
     <div class="app-shell">
-      ${routeName === 'listing' ? renderPromoStrip() : ''}
       ${renderNavbar(routeName, state.cart)}
-      <main id="main-content" class="app-main" tabindex="-1"></main>
+      <main id="main-content" class="app-main" tabindex="-1">
+        ${routeName === 'listing' ? renderPromoStrip() : ''}
+        <div id="screen-mount"></div>
+      </main>
       ${renderFooter()}
     </div>
   `;
 
-  const mainEl = appEl.querySelector('#main-content');
-  route.mount(mainEl, navigate);
+  const mountEl = appEl.querySelector('#screen-mount');
+  route.mount(mountEl, navigate);
 
-  window.scrollTo({ top: 0, behavior: 'auto' });
+  // Immediately clear any prior scroll offset so headings never start beneath the fixed header
+  const resetScroll = () => {
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  };
+  resetScroll();
+  requestAnimationFrame(resetScroll);
 }
 
 // Keep header bag count synchronized live on any cart mutation
@@ -88,6 +97,10 @@ subscribe((state, changeType) => {
     bumpBagBadge(getCartItemCount(state.cart));
   }
 });
+
+if ('scrollRestoration' in window.history) {
+  window.history.scrollRestoration = 'manual';
+}
 
 window.addEventListener('hashchange', () => {
   renderApp(parseRouteFromHash());

@@ -67,7 +67,8 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-height) + 1.25rem);
+  scroll-padding-top: calc(var(--header-height) + 1.5rem);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -80,6 +81,7 @@ body {
   color: var(--ink-primary);
   background-color: var(--bg-canvas);
   min-height: 100vh;
+  overflow-x: clip;
 }
 
 img {

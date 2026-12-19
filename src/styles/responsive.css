@@ -29,6 +29,8 @@
 
   .split-layout__aside {
     position: static;
+    max-height: none;
+    overflow-y: visible;
   }
 
   .coupons-grid {
@@ -78,7 +80,7 @@
   }
 
   .screen {
-    padding: 1.35rem 0 3.25rem;
+    padding: 1.5rem 0 3.25rem;
   }
 
   .screen-header {
@@ -174,6 +176,19 @@
   .manual-coupon {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .manual-coupon .btn {
+    width: 100%;
+  }
+
+  .panel {
+    padding: 1.05rem;
+  }
+
+  .payment-option__head,
+  .payment-option__body {
+    padding-inline: 0.95rem;
   }
 
   .toast-stack {
